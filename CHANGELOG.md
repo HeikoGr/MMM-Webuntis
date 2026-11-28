@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.4](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.3...v0.16.4) (2026-11-28)
+
+
+### 🔧 Maintenance
+
+* **deps-dev:** bump @biomejs/biome from 2.6.7 to 2.6.8 in the npm-development group ([#184](https://github.com/HeikoGr/MMM-Webuntis/issues/184)) ([35fa633](https://github.com/HeikoGr/MMM-Webuntis/commit/35fa6335797b719f54ebdf2c08e018ec9acd710c))
+* **deps-dev:** bump @biomejs/biome from 2.6.8 to 2.6.9 in the npm-development group ([#185](https://github.com/HeikoGr/MMM-Webuntis/issues/185)) ([cd95132](https://github.com/HeikoGr/MMM-Webuntis/commit/cd95132012aaca1eb6f389e194cad54a49529aa9))
+* **deps:** refresh lockfile and update mmm-shared ([#186](https://github.com/HeikoGr/MMM-Webuntis/issues/186)) ([cec5959](https://github.com/HeikoGr/MMM-Webuntis/commit/cec5959b3672d2e4b1963325280cecd2310658f0))
+
 ## [0.16.3](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.2...v0.16.3) (2026-11-16)
 
 
