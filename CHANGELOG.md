@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.6](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.5...v0.16.6) (2026-12-15)
+
+
+### 🔧 Maintenance
+
+* **deps:** bump the actions group across 1 directory with 2 updates ([#191](https://github.com/HeikoGr/MMM-Webuntis/issues/191)) ([636929d](https://github.com/HeikoGr/MMM-Webuntis/commit/636929d3b3d22bfef68d571f53b89e41ce4d69c7))
+
 ## [0.16.5](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.4...v0.16.5) (2026-12-15)
 
 
