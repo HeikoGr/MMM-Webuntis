@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.5](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.4...v0.16.5) (2026-12-15)
+
+
+### 🔧 Maintenance
+
+* **deps:** bump @biomejs/biome to 2.6.11, refresh lockfile and update mmm-shared ([#192](https://github.com/HeikoGr/MMM-Webuntis/issues/192)) ([516b293](https://github.com/HeikoGr/MMM-Webuntis/commit/516b293273fffab30c4fb151b3c66959604bc41e))
+
 ## [0.16.4](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.3...v0.16.4) (2026-11-28)
 
 
