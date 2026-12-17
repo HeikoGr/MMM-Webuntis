@@ -136,8 +136,8 @@ Options: [Messages Of Day Plugin](Plugin-MessagesOfDay)
   See [CSS_CUSTOMIZATION.md](https://github.com/HeikoGr/MMM-Webuntis/blob/master/docs/CSS_CUSTOMIZATION.md).
 - **Languages:** English and German, following MagicMirror's `language`. Date formats are configurable
   per widget (`dateFormat`).
-- **Form-based configuration:** the module ships a schema for
-  [MMM-Config](https://github.com/sdetweil/MMM-Config).
+- **Configuration schema:** [`config.schema.json`](https://github.com/HeikoGr/MMM-Webuntis/blob/HEAD/config.schema.json)
+  describes every option for editors and tools.
 
 ## Operation
 
