@@ -1,6 +1,6 @@
 {
   "name": "mmm-webuntis",
-  "version": "0.16.6",
+  "version": "0.16.7",
   "private": true,
   "description": "MagicMirror module to access Webuntis school timetables.",
   "keywords": [
@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "entities": "^9.0.0",
-    "sanitize-html": "^2.18.2"
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11"
