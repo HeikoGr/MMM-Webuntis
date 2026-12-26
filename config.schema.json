@@ -1,0 +1,847 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MMM-Webuntis configuration",
+  "description": "The config object of the module entry in MagicMirror's config.js.",
+  "type": "object",
+  "properties": {
+    "updateInterval": {
+      "type": "integer",
+      "minimum": 10000,
+      "description": "How often data is refreshed, in milliseconds.",
+      "default": 240000
+    },
+    "backgroundRefresh": {
+      "type": "boolean",
+      "default": true,
+      "description": "Keep refreshing while the module is hidden (e.g. on another MMM-Carousel slide)."
+    },
+    "quietHours": {
+      "type": ["object", "null"],
+      "description": "Optional window without polling, e.g. from 22:00 to 06:00. Leave both empty to poll all day.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "description": "Start (HH:MM)."
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "description": "End (HH:MM)."
+        }
+      },
+      "default": null
+    },
+    "timezone": {
+      "type": "string",
+      "description": "Timezone used for date calculations and day boundaries.",
+      "default": "Europe/Berlin"
+    },
+    "logLevel": {
+      "type": ["string", "null"],
+      "enum": ["none", "error", "warn", "info", "debug", null],
+      "description": "Optional: narrows the log output of this module (frontend and backend). Unset = MagicMirror's global logLevel alone.",
+      "default": null
+    },
+    "debugDate": {
+      "type": ["string", "null"],
+      "description": "FOR DEV ONLY: Optional fixed date (YYYY-MM-DD) for reproducible debugging.",
+      "default": null
+    },
+    "demoDataFile": {
+      "type": ["string", "null"],
+      "description": "Optional demo fixture (e.g. demo/fixtures/single-student-week.json, comma-separated for several students) shown instead of WebUntis data.",
+      "default": null
+    },
+    "dumpBackendPayloads": {
+      "type": "boolean",
+      "description": "FOR DEV ONLY: Save normalized backend payloads to debug_dumps for analysis.",
+      "default": false
+    },
+    "dumpRawApiResponses": {
+      "type": "boolean",
+      "description": "FOR DEV ONLY: Save raw API responses to debug_dumps for troubleshooting.",
+      "default": false
+    },
+    "displayMode": {
+      "type": "string",
+      "description": "Legacy widget list string; prefer plugins.*.enabled for new setups.",
+      "default": "lessons, exams"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["verbose", "compact"],
+      "description": "Display style: verbose (per student) or compact (combined).",
+      "default": "verbose"
+    },
+    "useClassTimetable": {
+      "type": "boolean",
+      "description": "Prefer class timetable endpoints when they are available.",
+      "default": false
+    },
+    "excludeLessons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hide lessons whose subject, student group or lesson text contains one of these strings (case-insensitive) – ALSO hides homework and exams of matching subjects; '/pattern/flags' for a regular expression.",
+      "default": []
+    },
+    "addLessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weekday": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    }
+                  ]
+                }
+              }
+            ],
+            "description": "Recurring weekday: mon, tue, wed, thu, fri, sat, sun (or 1-7). Leave empty when using date."
+          },
+          "date": {
+            "type": "string",
+            "description": "Single date YYYY-MM-DD. Leave empty when using weekday."
+          },
+          "startTime": {
+            "type": "string",
+            "description": "Start time HH:MM."
+          },
+          "endTime": {
+            "type": "string",
+            "description": "End time HH:MM."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject (long name)."
+          },
+          "subjectShort": {
+            "type": "string",
+            "description": "Optional short subject name."
+          },
+          "teacher": {
+            "type": "string",
+            "description": "Optional teacher."
+          },
+          "room": {
+            "type": "string",
+            "description": "Optional room or location."
+          },
+          "text": {
+            "type": "string",
+            "description": "Optional lesson text."
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional first date YYYY-MM-DD."
+          },
+          "until": {
+            "type": "string",
+            "description": "Optional last date YYYY-MM-DD."
+          },
+          "showInHolidays": {
+            "type": "boolean",
+            "description": "Also show during school holidays (holidays are only known when the grid widget is enabled)."
+          }
+        }
+      },
+      "description": "Own lessons that WebUntis does not know about (e.g. music school, tutoring).",
+      "default": []
+    },
+    "username": {
+      "type": "string",
+      "description": "WebUntis username used for authentication."
+    },
+    "password": {
+      "type": "string",
+      "description": "WebUntis password used for authentication."
+    },
+    "school": {
+      "type": "string",
+      "description": "WebUntis school identifier."
+    },
+    "server": {
+      "type": "string",
+      "description": "WebUntis server hostname without http/https."
+    },
+    "students": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Display name shown for this entry."
+          },
+          "studentId": {
+            "type": "integer",
+            "description": "Numeric WebUntis student ID for this student."
+          },
+          "qrcode": {
+            "type": ["string", "null"],
+            "description": "Untis QR URL used for student authentication."
+          },
+          "username": {
+            "type": "string",
+            "description": "WebUntis username used for authentication."
+          },
+          "password": {
+            "type": "string",
+            "description": "WebUntis password used for authentication."
+          },
+          "school": {
+            "type": "string",
+            "description": "WebUntis school identifier."
+          },
+          "server": {
+            "type": "string",
+            "description": "WebUntis server hostname without http/https."
+          },
+          "excludeLessons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Hide lessons whose subject, student group or lesson text contains one of these strings (case-insensitive) – ALSO hides homework and exams of matching subjects; '/pattern/flags' for a regular expression."
+          },
+          "addLessons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "weekday": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 7
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "description": "Recurring weekday: mon, tue, wed, thu, fri, sat, sun (or 1-7). Leave empty when using date."
+                },
+                "date": {
+                  "type": "string",
+                  "description": "Single date YYYY-MM-DD. Leave empty when using weekday."
+                },
+                "startTime": {
+                  "type": "string",
+                  "description": "Start time HH:MM."
+                },
+                "endTime": {
+                  "type": "string",
+                  "description": "End time HH:MM."
+                },
+                "subject": {
+                  "type": "string",
+                  "description": "Subject (long name)."
+                },
+                "subjectShort": {
+                  "type": "string",
+                  "description": "Optional short subject name."
+                },
+                "teacher": {
+                  "type": "string",
+                  "description": "Optional teacher."
+                },
+                "room": {
+                  "type": "string",
+                  "description": "Optional room or location."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Optional lesson text."
+                },
+                "from": {
+                  "type": "string",
+                  "description": "Optional first date YYYY-MM-DD."
+                },
+                "until": {
+                  "type": "string",
+                  "description": "Optional last date YYYY-MM-DD."
+                },
+                "showInHolidays": {
+                  "type": "boolean",
+                  "description": "Also show during school holidays (holidays are only known when the grid widget is enabled)."
+                }
+              }
+            },
+            "description": "Own lessons that WebUntis does not know about (e.g. music school, tutoring)."
+          },
+          "plugins": {
+            "type": "object",
+            "properties": {
+              "lessons": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "nextDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many upcoming days should be included."
+                      },
+                      "pastDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many past days should be included."
+                      },
+                      "showRegular": {
+                        "type": "boolean",
+                        "description": "Include regular lessons in addition to changes."
+                      }
+                    },
+                    "description": "Detailed settings for this plugin."
+                  }
+                },
+                "description": "Settings for the lessons plugin."
+              },
+              "exams": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "nextDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many upcoming days should be included."
+                      },
+                      "pastDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many past days should be included."
+                      }
+                    },
+                    "description": "Detailed settings for this plugin."
+                  }
+                },
+                "description": "Settings for the exams plugin."
+              },
+              "homework": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "nextDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many upcoming days should be included."
+                      },
+                      "pastDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many past days should be included."
+                      }
+                    },
+                    "description": "Detailed settings for this plugin."
+                  }
+                },
+                "description": "Settings for the homework plugin."
+              },
+              "absences": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "pastDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many past days should be included."
+                      },
+                      "nextDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many upcoming days should be included."
+                      },
+                      "maxItems": {
+                        "type": ["integer", "null"],
+                        "description": "Optional maximum number of items to render."
+                      }
+                    },
+                    "description": "Detailed settings for this plugin."
+                  }
+                },
+                "description": "Settings for the absences plugin."
+              },
+              "grid": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "nextDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many upcoming days should be included."
+                      },
+                      "pastDays": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "How many past days should be included."
+                      },
+                      "weekView": {
+                        "type": "boolean",
+                        "description": "Force a Monday-to-Friday week layout."
+                      }
+                    },
+                    "description": "Detailed settings for this plugin."
+                  }
+                },
+                "description": "Settings for the timetable grid plugin."
+              }
+            },
+            "description": "Plugin settings grouped by plugin ID."
+          }
+        }
+      },
+      "description": "List of student entries for this module instance."
+    },
+    "plugins": {
+      "type": "object",
+      "properties": {
+        "lessons": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Turn this plugin on or off."
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "nextDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many upcoming days should be included.",
+                  "default": 2
+                },
+                "pastDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many past days should be included.",
+                  "default": 0
+                },
+                "previewNext": {
+                  "type": "boolean",
+                  "description": "Roll over to the next school day once today has nothing left to show.",
+                  "default": false
+                },
+                "previewFrom": {
+                  "type": "string",
+                  "pattern": "^$|^([01]?\\d|2[0-3]):[0-5]\\d$",
+                  "description": "Earliest time (HH:MM) for that rollover on a school day; empty = right away.",
+                  "default": ""
+                },
+                "dateFormat": {
+                  "type": "string",
+                  "description": "Date format pattern used in the UI.",
+                  "default": "EEE"
+                },
+                "hideWeekends": {
+                  "type": "boolean",
+                  "description": "Hide weekend rows/columns where supported.",
+                  "default": false
+                },
+                "showStartTime": {
+                  "type": "boolean",
+                  "description": "Show lesson start time instead of period label.",
+                  "default": false
+                },
+                "showRegular": {
+                  "type": "boolean",
+                  "description": "Include regular lessons in addition to changes.",
+                  "default": false
+                },
+                "useShortSubject": {
+                  "type": "boolean",
+                  "description": "Use short subject labels when available.",
+                  "default": false
+                },
+                "showTeacherMode": {
+                  "type": "string",
+                  "enum": ["off", "initial", "full"],
+                  "description": "Teacher display style: off, initials, or full name.",
+                  "default": "full"
+                },
+                "showRoom": {
+                  "type": "boolean",
+                  "description": "Show room information in entries.",
+                  "default": false
+                },
+                "showSubstitution": {
+                  "type": "boolean",
+                  "description": "Show substitution/change details.",
+                  "default": false
+                },
+                "naText": {
+                  "type": "string",
+                  "description": "Fallback text used when a value is missing.",
+                  "default": "N/A"
+                }
+              },
+              "description": "Detailed settings for this plugin."
+            }
+          },
+          "description": "Settings for the lessons plugin."
+        },
+        "exams": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Turn this plugin on or off."
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "nextDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many upcoming days should be included.",
+                  "default": 21
+                },
+                "pastDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many past days should be included."
+                },
+                "dateFormat": {
+                  "type": "string",
+                  "description": "Date format pattern used in the UI.",
+                  "default": "EEE dd.MM."
+                },
+                "showSubject": {
+                  "type": "boolean",
+                  "description": "Show subject labels in entries.",
+                  "default": true
+                },
+                "showTeacher": {
+                  "type": "boolean",
+                  "description": "Show teacher information in entries.",
+                  "default": true
+                }
+              },
+              "description": "Detailed settings for this plugin."
+            }
+          },
+          "description": "Settings for the exams plugin."
+        },
+        "homework": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Turn this plugin on or off."
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "nextDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many upcoming days should be included.",
+                  "default": 28
+                },
+                "pastDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many past days should be included.",
+                  "default": 0
+                },
+                "dateFormat": {
+                  "type": "string",
+                  "description": "Date format pattern used in the UI.",
+                  "default": "EEE dd.MM."
+                },
+                "showSubject": {
+                  "type": "boolean",
+                  "description": "Show subject labels in entries.",
+                  "default": true
+                },
+                "showText": {
+                  "type": "boolean",
+                  "description": "Show full text/details in entries.",
+                  "default": true
+                }
+              },
+              "description": "Detailed settings for this plugin."
+            }
+          },
+          "description": "Settings for the homework plugin."
+        },
+        "absences": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Turn this plugin on or off."
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "pastDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many past days should be included.",
+                  "default": 21
+                },
+                "nextDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many upcoming days should be included.",
+                  "default": 7
+                },
+                "dateFormat": {
+                  "type": "string",
+                  "description": "Date format pattern used in the UI.",
+                  "default": "EEE dd.MM."
+                },
+                "showDate": {
+                  "type": "boolean",
+                  "description": "Show the date column in entries.",
+                  "default": true
+                },
+                "showExcused": {
+                  "type": "boolean",
+                  "description": "Show whether an absence is excused.",
+                  "default": true
+                },
+                "showReason": {
+                  "type": "boolean",
+                  "description": "Show reason text when available.",
+                  "default": true
+                },
+                "maxItems": {
+                  "type": ["integer", "null"],
+                  "description": "Optional maximum number of items to render.",
+                  "default": null
+                }
+              },
+              "description": "Detailed settings for this plugin."
+            }
+          },
+          "description": "Settings for the absences plugin."
+        },
+        "messagesofday": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Turn this plugin on or off."
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "description": "Detailed settings for this plugin."
+            }
+          },
+          "description": "Settings for the messages-of-day plugin."
+        },
+        "grid": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Turn this plugin on or off."
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "nextDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many upcoming days should be included.",
+                  "default": 4
+                },
+                "pastDays": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many past days should be included.",
+                  "default": 0
+                },
+                "weekView": {
+                  "type": "boolean",
+                  "description": "Force a Monday-to-Friday week layout.",
+                  "default": false
+                },
+                "dateFormat": {
+                  "type": "string",
+                  "description": "Date format pattern used in the UI.",
+                  "default": "EEE dd.MM."
+                },
+                "hideWeekends": {
+                  "type": "boolean",
+                  "description": "Hide weekend rows/columns where supported.",
+                  "default": false
+                },
+                "showNowLine": {
+                  "type": "boolean",
+                  "description": "Show a live current-time marker in the grid.",
+                  "default": true
+                },
+                "mergeGap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Merge adjacent lessons when the gap is below this minute threshold.",
+                  "default": 15
+                },
+                "maxLessons": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Maximum number of visible lessons; use 0 for unlimited.",
+                  "default": 0
+                },
+                "naText": {
+                  "type": "string",
+                  "description": "Fallback text used when a value is missing.",
+                  "default": "N/A"
+                },
+                "fields": {
+                  "type": "object",
+                  "properties": {
+                    "primary": {
+                      "type": "string",
+                      "description": "Main field shown in each grid cell.",
+                      "default": "subject"
+                    },
+                    "secondary": {
+                      "type": "string",
+                      "description": "Secondary field shown in each grid cell.",
+                      "default": "teacher"
+                    },
+                    "additional": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Additional fields appended in each grid cell.",
+                      "default": ["room"]
+                    },
+                    "format": {
+                      "type": "object",
+                      "properties": {
+                        "subject": {
+                          "type": "string",
+                          "enum": ["short", "long"],
+                          "description": "Subject label format (short or long).",
+                          "default": "long"
+                        },
+                        "teacher": {
+                          "type": "string",
+                          "enum": ["short", "long"],
+                          "description": "Teacher label format (short or long).",
+                          "default": "long"
+                        },
+                        "class": {
+                          "type": "string",
+                          "enum": ["short", "long"],
+                          "description": "Class label format (short or long).",
+                          "default": "short"
+                        },
+                        "room": {
+                          "type": "string",
+                          "enum": ["short", "long"],
+                          "description": "Room label format (short or long).",
+                          "default": "short"
+                        },
+                        "studentGroup": {
+                          "type": "string",
+                          "enum": ["short", "long"],
+                          "description": "Student group label format (short or long).",
+                          "default": "short"
+                        }
+                      },
+                      "description": "Display format settings for mapped fields."
+                    }
+                  },
+                  "description": "Field mapping used to render each grid cell."
+                }
+              },
+              "description": "Detailed settings for this plugin."
+            }
+          },
+          "description": "Settings for the timetable grid plugin."
+        }
+      },
+      "description": "Plugin settings grouped by plugin ID."
+    },
+    "qrcode": {
+      "type": ["string", "null"],
+      "description": "untis:// URL from the WebUntis QR code of a parent account; replaces username, password and school."
+    },
+    "lessons": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Legacy. Use plugins.lessons.config instead."
+    },
+    "grid": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Legacy. Use plugins.grid.config instead."
+    },
+    "exams": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Legacy. Use plugins.exams.config instead."
+    },
+    "homework": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Legacy. Use plugins.homework.config instead."
+    },
+    "absences": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Legacy. Use plugins.absences.config instead."
+    },
+    "messagesofday": {
+      "type": "object",
+      "deprecated": true,
+      "description": "Legacy. Use plugins.messagesofday.config instead."
+    }
+  }
+}

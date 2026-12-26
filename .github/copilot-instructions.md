@@ -167,7 +167,8 @@ this._log('warn', '[feature] Warning:', error);
 - `lib/webuntis/restClient.js` - REST wrapper (headers, error handling, retry, returns HTTP status)
 - `lib/webuntis/dataFetchOrchestrator.js` - Timetable-first + parallel fetch (prevents silent token failures)
 - `lib/webuntis/dataOrchestration.js` - Data transformation + fetch range calculation (mapRestStatusToLegacyCode, normalizeDateToInteger, calculateFetchRanges)
-- `lib/configValidator.js` - Config schema + 25 legacy key mappings
+- `lib/configValidator.js` - Config validation + 25 legacy key mappings
+- `config.schema.json` - JSON Schema of the config; update it with every new or changed option or default (`tests/config-schema.test.js` compares it with the module and plugin defaults)
 - `plugins/*/*.js` - first-party frontend/backend plugin implementations for all built-in widgets; a plugin
   may split its frontend into several scripts (`entry.frontend` list, loaded in order) - the grid has
   `layout.js` (pure layout arithmetic) before `frontend.js` (DOM)

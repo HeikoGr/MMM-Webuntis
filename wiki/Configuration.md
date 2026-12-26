@@ -1,5 +1,8 @@
 # Configuration
 
+All options with type, default and allowed values are also in
+[`config.schema.json`](https://github.com/HeikoGr/MMM-Webuntis/blob/HEAD/config.schema.json) (JSON Schema), for editors and tools.
+
 This page covers the options most users actually need. For a full example file, see `config/config.template.js` in the repository.
 
 ## Module Title
