@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.0](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.7...v0.17.0) (2026-12-26)
+
+
+### 🔌 Features
+
+* replace MMM-Config.schema.json with config.schema.json ([#198](https://github.com/HeikoGr/MMM-Webuntis/issues/198)) ([c4d4a30](https://github.com/HeikoGr/MMM-Webuntis/commit/c4d4a30fae993b6dd57a92435614e7d374022412))
+
+
+### 🔧 Tooling
+
+* run dependabot auto merge on pull_request ([#202](https://github.com/HeikoGr/MMM-Webuntis/issues/202)) ([ef80a57](https://github.com/HeikoGr/MMM-Webuntis/commit/ef80a57fcf9ff29917c4eaf18a8a2a83f5f63f8a))
+
 ## [0.16.7](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.6...v0.16.7) (2026-12-26)
 
 
