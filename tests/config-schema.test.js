@@ -1,56 +1,65 @@
 "use strict";
 
 /*
- * MMM-Config builds its form from MMM-Config.schema.json. An option missing there cannot be set
- * through MMM-Config, and a preset value there overrides the module default.
+ * config.schema.json states the same options and defaults as MMM-Webuntis.js and the plugin
+ * backends. MagicMirror needs the module defaults before any file could be loaded, so they stay in
+ * the code and this test keeps both in step.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { initializeBackendPluginHost } = require("../lib/pluginHostBackend");
 
 const root = path.join(__dirname, "..");
-const schemaFile = JSON.parse(fs.readFileSync(path.join(root, "MMM-Config.schema.json"), "utf8"));
+const schema = require("../config.schema.json");
+
+// Containers: their content is described per option, not as a default of the whole object.
+const CONTAINERS = ["plugins", "lessons", "grid", "exams", "homework", "absences", "messagesofday"];
+// Commented out in the module defaults, but real options.
+const NO_DEFAULT = ["username", "password", "school", "server", "qrcode", "students"];
 
 function moduleDefaults() {
   let definition = null;
-  const context = { Module: { register: (_name, def) => (definition = def) }, Log: console };
+  const context = { Module: { register: (_name, def) => (definition = def) } };
   vm.runInNewContext(fs.readFileSync(path.join(root, "MMM-Webuntis.js"), "utf8"), context);
-  return definition.defaults;
+  // Plain objects of this realm, so deepEqual compares values only.
+  return JSON.parse(JSON.stringify(definition.defaults));
 }
 
-// Legacy per-widget namespaces, still read from config.js but configured through `plugins`.
-const LEGACY_NAMESPACES = new Set(["lessons", "grid", "exams", "homework", "absences", "messagesofday"]);
-
-test("every module default has an entry in the MMM-Config schema", () => {
-  const schemaKeys = Object.keys(schemaFile.schema["MMM-Webuntis"].properties.config.properties);
-  const missing = Object.keys(moduleDefaults()).filter(
-    (key) => !LEGACY_NAMESPACES.has(key) && !schemaKeys.includes(key),
-  );
-  assert.deepEqual(missing, [], `add these options to MMM-Config.schema.json: ${missing.join(", ")}`);
-});
-
-test("the schema has no options the module does not know", () => {
-  const defaults = moduleDefaults();
-  // Credentials and students are commented out in the defaults, but real options.
-  const known = new Set([...Object.keys(defaults), "username", "password", "school", "server", "students"]);
-  const unknown = Object.keys(schemaFile.schema["MMM-Webuntis"].properties.config.properties).filter(
-    (key) => !known.has(key),
-  );
-  assert.deepEqual(unknown, []);
-});
-
-test("schema presets do not override module defaults that are unset on purpose", () => {
-  const defaults = moduleDefaults();
-  const preset = schemaFile.value.config;
-  // logLevel unset means "MagicMirror's global level"; a preset "none" switched the logs off.
-  assert.equal(defaults.logLevel, null);
-  assert.equal("logLevel" in preset, false);
-  assert.equal("header" in preset, false, "header belongs to the module entry, not to config");
-  for (const [key, value] of Object.entries(preset)) {
-    if (key in defaults && typeof value !== "object" && defaults[key] !== null) {
-      assert.equal(value, defaults[key], `preset for ${key} differs from the module default`);
+/** The defaults stated in `properties`, nested like the config object. */
+function statedDefaults(properties = {}) {
+  const stated = {};
+  for (const [key, property] of Object.entries(properties)) {
+    if ("default" in property) {
+      stated[key] = property.default;
+    } else if (property.properties) {
+      const nested = statedDefaults(property.properties);
+      if (Object.keys(nested).length > 0) stated[key] = nested;
     }
+  }
+  return stated;
+}
+
+test("the schema states the module's defaults", () => {
+  const without = (object) => Object.fromEntries(Object.entries(object).filter(([key]) => !CONTAINERS.includes(key)));
+  assert.deepEqual(statedDefaults(without(schema.properties)), without(moduleDefaults()));
+});
+
+test("the schema describes exactly the options the module knows", () => {
+  assert.deepEqual(Object.keys(schema.properties).sort(), [...Object.keys(moduleDefaults()), ...NO_DEFAULT].sort());
+});
+
+test("the schema states the defaults of every bundled plugin", () => {
+  const { plugins } = initializeBackendPluginHost({ moduleRoot: root });
+  const described = schema.properties.plugins.properties;
+  assert.deepEqual(Object.keys(described).sort(), plugins.map(({ id }) => id).sort());
+  for (const { id, instance } of plugins) {
+    assert.deepEqual(
+      statedDefaults(described[id].properties.config.properties),
+      { ...instance.getDefaultConfig() },
+      id,
+    );
   }
 });
