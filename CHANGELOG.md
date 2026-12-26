@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.7](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.6...v0.16.7) (2026-12-26)
+
+
+### 🔧 Maintenance
+
+* **deps:** bump googleapis/release-please-action from 5.0.1 to 5.0.2 in the actions group ([#197](https://github.com/HeikoGr/MMM-Webuntis/issues/197)) ([ede6f96](https://github.com/HeikoGr/MMM-Webuntis/commit/ede6f9665ea478a01ac7e5f29dbfeb083579bf1b))
+* **deps:** bump sanitize-html from 2.18.2 to 2.19.0 in the npm-production group ([#199](https://github.com/HeikoGr/MMM-Webuntis/issues/199)) ([7b31dd3](https://github.com/HeikoGr/MMM-Webuntis/commit/7b31dd3bf4975558264dc61cc4961ac96d7096f8))
+
 ## [0.16.6](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.5...v0.16.6) (2026-12-15)
 
 
