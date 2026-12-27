@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.17.0...v0.18.0) (2026-12-27)
+
+
+### 🔌 Features
+
+* hint on the mirror when the installation still follows master ([#205](https://github.com/HeikoGr/MMM-Webuntis/issues/205)) ([4838a9f](https://github.com/HeikoGr/MMM-Webuntis/commit/4838a9f8b8658da3c4a18091156871864a8a39be))
+
 ## [0.17.0](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.16.7...v0.17.0) (2026-12-26)
 
 
