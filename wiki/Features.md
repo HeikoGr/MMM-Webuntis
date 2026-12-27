@@ -3,7 +3,7 @@
 Everything MMM-Webuntis can show and do, on one page. All screenshots use the anonymized demo data,
 not a real school.
 
-![MMM-Webuntis with messages of day, timetable grid, exams, homework and absences](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/screenshot-all.png)
+![MMM-Webuntis with messages of day, timetable grid, exams, homework and absences](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/screenshot-all.png)
 
 ## At A Glance
 
@@ -24,7 +24,7 @@ All options are listed on the [plugin pages](Plugins).
 
 ## Timetable Grid
 
-![Timetable grid, week view](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/grid.png)
+![Timetable grid, week view](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/grid.png)
 
 - **Week view or rolling view:** Monday to Friday of the current week (`weekView: true`), or any
   number of days before and after today (`pastDays` / `nextDays`). The week view moves on to the next
@@ -36,7 +36,7 @@ All options are listed on the [plugin pages](Plugins).
 
 Close-up of Wednesday and Thursday in the demo week:
 
-![Grid close-up with substitution, absence, exam, homework, moved and cancelled lessons](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/features/grid-changes.png)
+![Grid close-up with substitution, absence, exam, homework, moved and cancelled lessons](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/features/grid-changes.png)
 
 | What you see | Meaning |
 | --- | --- |
@@ -55,19 +55,19 @@ More grid behavior:
 - **Holidays, weekends, locked timetables and days without lessons** get their own notice instead of an
   empty column:
 
-  ![Weekend and holiday notices](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/features/day-notices.png)
+  ![Weekend and holiday notices](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/features/day-notices.png)
 
 - **Limit the height** with `maxLessons`; a `... more` badge shows that lessons are hidden.
 - **Details on tap:** click or tap a lesson to see everything WebUntis knows about it, including the
   previous teacher or room and the raw data:
 
-![Lesson detail popover](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/features/grid-popover.png)
+![Lesson detail popover](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/features/grid-popover.png)
 
 Options: [Grid Plugin](Plugin-Grid)
 
 ## Lessons List
 
-![Lessons list](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/lessons.png)
+![Lessons list](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/lessons.png)
 
 - Shows only changes by default (substitutions, cancellations, moved lessons); `showRegular: true`
   lists every lesson.
@@ -100,13 +100,13 @@ Options: [Homework Plugin](Plugin-Homework)
 - Absences are also drawn over the lessons in the [grid](#timetable-grid).
 - Parent accounts: WebUntis does not provide absences there; the widget says so instead of staying empty.
 
-![Exams, homework and absences](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/exams-homework-absences.png)
+![Exams, homework and absences](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/exams-homework-absences.png)
 
 Options: [Absences Plugin](Plugin-Absences)
 
 ## Messages Of Day
 
-![Messages of day](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/messagesofday.png)
+![Messages of day](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/messagesofday.png)
 
 - WebUntis announcements as cards with title and text.
 - The number of columns and the card width can be adjusted with CSS variables.
@@ -121,7 +121,7 @@ Options: [Messages Of Day Plugin](Plugin-MessagesOfDay)
 - **Several students** in one module: `mode: 'verbose'` shows a section per student, `mode: 'compact'`
   combines them with the student name in each row:
 
-  ![Two children in compact mode: changes, exams and homework](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/features/compact-mode.png)
+  ![Two children in compact mode: changes, exams and homework](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/features/compact-mode.png)
 
 - **Per-student options:** every plugin option can be overridden per student.
 - **Class timetable** instead of the personal one (`useClassTimetable`).
@@ -133,7 +133,7 @@ Options: [Messages Of Day Plugin](Plugin-MessagesOfDay)
   lessons such as music school or tutoring (`addLessons`), recurring or on a single date. See
   [Hiding and Adding Lessons](Configuration#hiding-and-adding-lessons).
 - **Look and feel:** colors, icons and spacing are CSS variables that you can override in `custom.css`.
-  See [CSS_CUSTOMIZATION.md](https://github.com/HeikoGr/MMM-Webuntis/blob/master/docs/CSS_CUSTOMIZATION.md).
+  See [CSS_CUSTOMIZATION.md](https://github.com/HeikoGr/MMM-Webuntis/blob/main/docs/CSS_CUSTOMIZATION.md).
 - **Languages:** English and German, following MagicMirror's `language`. Date formats are configurable
   per widget (`dateFormat`).
 - **Configuration schema:** [`config.schema.json`](https://github.com/HeikoGr/MMM-Webuntis/blob/HEAD/config.schema.json)
@@ -148,7 +148,7 @@ Options: [Messages Of Day Plugin](Plugin-MessagesOfDay)
   the module instead of failing silently.
 - **Timezone aware:** all dates are calculated in the configured `timezone`.
 - **Troubleshooting tools:** `logLevel`, frozen test date (`debugDate`), payload dumps and a
-  [command line tool](https://github.com/HeikoGr/MMM-Webuntis/blob/master/docs/CLI.md) that fetches data
+  [command line tool](https://github.com/HeikoGr/MMM-Webuntis/blob/main/docs/CLI.md) that fetches data
   without MagicMirror. See [Troubleshooting](Troubleshooting).
 - **Demo mode:** `demoDataFile: 'demo/fixtures/single-student-week.json'` shows a complete fake school
   week without any WebUntis account. All other options apply as usual, so you can try views and

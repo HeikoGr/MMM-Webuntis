@@ -4,7 +4,7 @@ The homework plugin shows homework entries with due date, subject, and descripti
 
 ## Screenshot
 
-![Homework plugin (middle)](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/exams-homework-absences.png)
+![Homework plugin (middle)](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/exams-homework-absences.png)
 
 ## Enable The Plugin
 

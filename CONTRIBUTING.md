@@ -70,7 +70,7 @@ generation. Keep the rules in `scripts/check-commit-msg.js`, `scripts/check-comm
 Releases are automated and prepared on `develop`. Every merge to `develop` keeps a
 `chore(develop): release x.y.z` PR up to date; it collects changes until you decide to release.
 Merging it bumps the version and writes the changelog entry on `develop`, and that is the only manual
-step: a PR to `master` (merge commit, not squashed) is then opened for exactly that release commit
+step: a PR to `main` (merge commit, not squashed) is then opened for exactly that release commit
 and merges itself once its checks pass. The merge tags the release and creates the GitHub release.
 
 Dependencies: Dependabot opens grouped PRs against `develop` (minor and patch, new releases wait

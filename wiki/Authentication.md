@@ -91,4 +91,4 @@ You can mix credentials across `students` if needed, but start simple unless you
   port. `address: "0.0.0.0"` with `ipWhitelist: []` opens it to every device in your network; list
   only the devices that need it, and never forward the port to the internet.
 - **Do not paste credentials into issues.** Logs and warnings are redacted, but check anything you
-  share. Security problems go through [SECURITY.md](https://github.com/HeikoGr/MMM-Webuntis/blob/master/SECURITY.md).
+  share. Security problems go through [SECURITY.md](https://github.com/HeikoGr/MMM-Webuntis/blob/main/SECURITY.md).
