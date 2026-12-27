@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.18.0...v0.18.1) (2026-12-27)
+
+
+### 🔧 Tooling
+
+* sync the wiki from main ([#208](https://github.com/HeikoGr/MMM-Webuntis/issues/208)) ([8777745](https://github.com/HeikoGr/MMM-Webuntis/commit/8777745bec7fd1b6589f86bf3c284113551005fa))
+
 ## [0.18.0](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.17.0...v0.18.0) (2026-12-27)
 
 
