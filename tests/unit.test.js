@@ -2136,3 +2136,24 @@ test("plugin translations are requested with the module version CONFIGURED repor
   assert.deepEqual(urls, ["/modules/MMM-Webuntis/plugins/exams/translations/de.json?v=9.8.7"]);
   delete globalThis.MMMWebuntisPluginTranslations;
 });
+
+test("CONFIGURED from an installation on the legacy branch adds a translated hint", () => {
+  const instance = Object.create(frontend);
+  let renders = 0;
+  Object.assign(instance, {
+    moduleWarningsSet: new Set(),
+    moduleWarningMetaByMessage: new Map(),
+    translate: (key) => `t:${key}`,
+    lifecycle: { render: () => renders++ },
+    _log() {},
+    _setPluginRegistry() {},
+    _initializeActivePlugins: async () => {},
+  });
+
+  instance._handleConfigured({ plugins: [], onLegacyBranch: false });
+  assert.deepEqual([...instance.moduleWarningsSet], []);
+
+  instance._handleConfigured({ plugins: [], onLegacyBranch: true });
+  assert.deepEqual([...instance.moduleWarningsSet], ["t:legacy_branch"]);
+  assert.equal(renders, 1);
+});

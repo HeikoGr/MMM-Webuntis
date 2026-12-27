@@ -4,7 +4,7 @@ The grid plugin renders the timetable as a calendar-like grid with times on the 
 
 ## Screenshot
 
-![Grid plugin](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/grid.png)
+![Grid plugin](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/grid.png)
 
 ## Enable The Plugin
 

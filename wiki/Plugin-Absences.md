@@ -4,7 +4,7 @@ The absences plugin lists absences including date, time range, subject, excuse s
 
 ## Screenshot
 
-![Absences plugin (bottom)](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/exams-homework-absences.png)
+![Absences plugin (bottom)](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/exams-homework-absences.png)
 
 ## Enable The Plugin
 

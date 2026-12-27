@@ -1403,7 +1403,7 @@ Module.register("MMM-Webuntis", {
    * the first fetch, so config warnings appear even while a slow first login is still running.
    * Safe to repeat: the plugin setup is idempotent and renders only when it loaded something.
    *
-   * @param {Object} payload - { warnings, warningMeta, plugins }
+   * @param {Object} payload - { warnings, warningMeta, plugins, moduleVersion, onLegacyBranch }
    */
   _handleConfigured(payload) {
     let warningsAdded = false;
@@ -1415,6 +1415,9 @@ Module.register("MMM-Webuntis", {
       payload.warnings.forEach((w) => {
         this._log("warn", `Init warning: ${w}`);
       });
+    }
+    if (payload.onLegacyBranch) {
+      warningsAdded = this._upsertModuleWarnings([this.translate("legacy_branch")]) || warningsAdded;
     }
     if (warningsAdded) this.lifecycle.render();
 

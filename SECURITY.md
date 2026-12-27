@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release on `master` receives fixes.
+Only the latest release on `main` receives fixes.
 
 ## Reporting a vulnerability
 
