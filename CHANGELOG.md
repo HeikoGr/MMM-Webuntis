@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.2](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.18.1...v0.18.2) (2026-12-27)
+
+
+### 🧪 Testing
+
+* **api:** cover the WebUntis client with a mocked API layer ([#211](https://github.com/HeikoGr/MMM-Webuntis/issues/211)) ([cd34145](https://github.com/HeikoGr/MMM-Webuntis/commit/cd3414531a4ccbc1d4b84ff57228eac4a722a0a3))
+
 ## [0.18.1](https://github.com/HeikoGr/MMM-Webuntis/compare/v0.18.0...v0.18.1) (2026-12-27)
 
 
