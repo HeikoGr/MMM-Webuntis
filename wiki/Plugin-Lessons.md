@@ -4,7 +4,7 @@ The lessons plugin shows lesson changes as a list. It is best if you mainly care
 
 ## Screenshot
 
-![Lessons plugin](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/lessons.png)
+![Lessons plugin](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/lessons.png)
 
 ## Enable The Plugin
 

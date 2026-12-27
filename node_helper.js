@@ -20,6 +20,7 @@ const { createAuthSession, describeCredentialKey, getCredentialKey, resolveServe
 const { createResponseCache } = require("./lib/webuntis/responseCache");
 const { migrateLegacyDumpDir } = require("./lib/webuntis/debugDumpUtils");
 const { ensureStudentsFromAppData } = require("./lib/studentDiscovery");
+const { SWITCH_COMMAND, isOnLegacyBranch } = require("./lib/legacyBranch");
 const { isDemoMode, buildDemoPayloads, loadFixturePayloads, prepareDemoStudents } = require("./lib/demoData");
 const { extractHolidaysFromAppData } = require("./lib/webuntis/dataOrchestration");
 const { buildStudentErrorPayload } = require("./lib/mmm-adapter/mmmPayloadMapper");
@@ -113,6 +114,10 @@ module.exports = NodeHelper.create({
     this._pluginWarnings.forEach((warning) => {
       log("warn", null, warning);
     });
+    this._onLegacyBranch = isOnLegacyBranch(__dirname);
+    if (this._onLegacyBranch) {
+      log("warn", null, `This installation still follows the old branch "master". Switch once: ${SWITCH_COMMAND}`);
+    }
     this._hub = this._createHub();
   },
 
@@ -164,6 +169,8 @@ module.exports = NodeHelper.create({
         plugins: buildFrontendPluginRegistry(config, this._pluginHost, __dirname),
         // The frontend puts it on plugin asset URLs, so an update is not served from the browser cache.
         moduleVersion: MODULE_VERSION,
+        // The frontend turns it into a translated hint to switch to main.
+        onLegacyBranch: this._onLegacyBranch,
       }),
       fetch: ({ identifier, config, reason }) => this.fetchInstance({ identifier, config, reason }),
     });

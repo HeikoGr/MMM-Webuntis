@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - develop
-      - master
+      - main
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
   group: release-please
   cancel-in-progress: false
 
-# The release is prepared on develop and shipped to master by one automatically merged PR.
+# The release is prepared on develop and shipped to main by one automatically merged PR.
 # Both jobs point release-please at develop: that is where the release PR lives and whose
 # history the changelog is built from.
 # RELEASE_TOKEN (fine-grained PAT: contents + pull requests, read/write) is used where set. Unlike
@@ -30,7 +30,7 @@ jobs:
       # Keeps an open "chore(develop): release x.y.z" PR in sync with every conventional commit
       # landing on develop. Merging that PR bumps package.json + package-lock.json and writes the
       # CHANGELOG entry - on develop, without a tag or GitHub release yet. Until that release has
-      # been shipped to master, release-please opens no new release PR.
+      # been shipped to main, release-please opens no new release PR.
       #
       # Version numbers therefore stop being a manual step attached to an unrelated commit,
       # which is how 0.8.0 came to be skipped and how several releases ended up untagged.
@@ -100,13 +100,13 @@ jobs:
           gh pr merge "$url" --repo "$REPO" --merge --auto
 
   github-release:
-    if: github.ref_name == 'master'
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
 
     steps:
-      # develop reached master: tag the merged release PR and publish the GitHub release. The tag
-      # lands on the release PR's commit on develop, which master now contains - so installs from
-      # master and the tag agree.
+      # develop reached main: tag the merged release PR and publish the GitHub release. The tag
+      # lands on the release PR's commit on develop, which main now contains - so installs from
+      # main and the tag agree.
       - name: Run release-please
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:

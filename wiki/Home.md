@@ -4,11 +4,11 @@ MMM-Webuntis brings WebUntis data into MagicMirror²: timetable, exams, homework
 
 ## Screenshots
 
-![Grid View](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/grid.png)
+![Grid View](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/grid.png)
 
-![Lessons](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/lessons.png)
+![Lessons](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/lessons.png)
 
-![Exams, homework and absences](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/master/img/exams-homework-absences.png)
+![Exams, homework and absences](https://raw.githubusercontent.com/HeikoGr/MMM-Webuntis/main/img/exams-homework-absences.png)
 
 See [Features](Features) for everything the module can show, with more screenshots.
 

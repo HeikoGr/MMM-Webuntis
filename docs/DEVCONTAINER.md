@@ -30,7 +30,7 @@ That token belongs to a GitHub App installation, not to your account directly. I
 write repository content, pull requests, and workflow runs, but **cannot administer the repository**:
 
 ```bash
-gh api repos/:owner/:repo/branches/master/protection
+gh api repos/:owner/:repo/branches/main/protection
 # 403 Resource not accessible by integration
 ```
 
@@ -38,7 +38,7 @@ Branch protection, rulesets, and other admin calls need a personal access token 
 (classic scope `repo`, or fine-grained `Administration: Read and write`):
 
 ```bash
-GH_TOKEN=<your PAT> gh api --method PUT repos/:owner/:repo/branches/master/protection --input -
+GH_TOKEN=<your PAT> gh api --method PUT repos/:owner/:repo/branches/main/protection --input -
 ```
 
 ### Timezone

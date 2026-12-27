@@ -1,0 +1,40 @@
+name: Sync legacy branch
+
+# The default branch was renamed from master to main. Installations cloned before that still pull
+# master, and git does not follow the rename: without this branch they would silently stop getting
+# updates. So master moves along with every release. On such an installation the module shows a hint
+# to switch (lib/legacyBranch.js).
+# Retire this workflow, the hint and the branch together, once few installations are left on it.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-legacy-branch
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+
+    steps:
+      # Fast-forward only (force=false): anything committed to master directly makes this fail
+      # instead of being overwritten.
+      - name: Move master to main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          refs=$(gh api "repos/$REPO/git/matching-refs/heads/master" --jq '.[].ref')
+          if grep -qx refs/heads/master <<< "$refs"; then
+            gh api -X PATCH "repos/$REPO/git/refs/heads/master" -f sha="$GITHUB_SHA" -F force=false
+          else
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/master -f sha="$GITHUB_SHA"
+          fi

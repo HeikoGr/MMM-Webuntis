@@ -6,5 +6,6 @@
   "widget_filter_days": "Tage",
   "widget_filter_week_view": "Wochenansicht",
   "widget_filter_all": "alle",
-  "more_warnings": "… und {count} weitere (siehe Log)"
+  "more_warnings": "… und {count} weitere (siehe Log)",
+  "legacy_branch": "MMM-Webuntis: Diese Installation folgt noch dem alten Branch \"master\". Anleitung: README, Abschnitt \"Update\"."
 }
